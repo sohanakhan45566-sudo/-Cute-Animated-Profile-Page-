@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sohana’s Cute Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #ffe6f9;
+      --bg2: #d5e7ff;
+      --accent1: #ff8dc7;
+      --accent2: #a78bfa;
+      --text: #4b4b4b;
+      --radius: 20px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow: hidden;
+    }
+
+    /* floating bubbles animation */
+    .bubble {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-100px) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+    }
+
+    /* Profile Card */
+    .profile {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      width: 320px;
+      padding: 25px 20px;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      animation: popIn 1.2s ease forwards;
+      transform: scale(0.9);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .profile::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(circle at 30% 30%, #ffd6f6, #e0caff, #d6f6ff);
+      z-index: -1;
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+      animation: floatAvatar 4s ease-in-out infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      color: var(--accent2);
+      margin: 10px 0 2px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 0;
+    }
+
+    .badges {
+      margin: 12px 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: white;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .about {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .links {
+      margin-top: 15px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 4px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .links a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating bubbles for background effect -->
+  <div class="bubble" style="top: 80%; left: 20%; animation-delay: 0s;"></div>
+  <div class="bubble" style="top: 60%; left: 70%; animation-delay: 1.5s;"></div>
+  <div class="bubble" style="top: 90%; left: 50%; animation-delay: 3s;"></div>
+
+  <div class="profile">
+    <div class="avatar">
+      <!-- 👇 Replace this image URL with your own photo or “avatar.jpg” -->
+      <img src="https://i.pinimg.com/736x/5c/69/2f/5c692ff89d67b907e7d9b8b06d17d2b7.jpg" alt="Profile Picture">
+    </div>
+    <h1>Sohana Akbar</h1>
+    <p>🌷 Frontend Developer | Cyber Law Learner</p>
+
+    <div class="badges">
+      <span class="badge">HTML</span>
+      <span class="badge">CSS</span>
+      <span class="badge">JavaScript</span>
+    </div>
+
+    <div class="about">
+      Hi! I'm Sohana — I love creating cute, minimal designs and learning about Cyber Law.  
+      Dreaming to start my own company someday! 💻🌸
+    </div>
+
+    <div class="links">
+      <a href="#">Portfolio</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+
+</body>
+</html>
